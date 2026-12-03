@@ -2,1114 +2,249 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>VidyaValley Student Hub</title>
 
 <!-- PWA Manifest & Mobile Config -->
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#10b981">
+<meta name="theme-color" content="#060b16">
 <link rel="apple-touch-icon" href="logo.png">
 
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>document.documentElement.className="js"</script>
+
 <style>
-/* Base Design Variables */
-:root {
-  --primary: #10b981;
-  --primary-glow: rgba(16, 185, 129, 0.2);
-  --primary-dark: #059669;
-  --header-bg: linear-gradient(135deg, #022c22, #065f46);
-  --nav-bg: #047857;
-  --bg-gradient: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
-  --bg-card: #ffffff;
-  --text-main: #0f172a;
-  --text-muted: #64748b;
-  --border-color: #e2e8f0;
-  --radius: 16px;
-  --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
-  --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.05), 0 10px 10px -5px rgba(0, 0, 0, 0.02);
-  --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+/* ---------- Design tokens (dark glass, emerald / cyan / purple) ---------- */
+:root{
+  --bg:#060b16;--bg2:#0b1527;
+  --surf:rgba(255,255,255,.045);--surf2:rgba(255,255,255,.08);
+  --bd:rgba(255,255,255,.09);--bd2:rgba(255,255,255,.18);
+  --tx:#f1f5f9;--mut:#93a1b8;
+  --p:#10b981;--p2:#22d3ee;--p3:#a78bfa;
+  --pg:rgba(16,185,129,.22);--p3g:rgba(139,92,246,.17);
+  --on:#03130d;--r:18px;--ease:cubic-bezier(.22,.8,.26,1);
+  --font:"Plus Jakarta Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
 }
-
-/* Custom Theme Presets */
-body[data-theme="midnight"] {
-  --primary: #38bdf8;
-  --primary-glow: rgba(56, 189, 248, 0.25);
-  --primary-dark: #0284c7;
-  --header-bg: linear-gradient(135deg, #030712, #0f172a);
-  --nav-bg: #1e293b;
-  --bg-gradient: linear-gradient(135deg, #090d16 0%, #030712 100%);
-  --bg-card: #0f172a;
-  --text-main: #f8fafc;
-  --text-muted: #94a3b8;
-  --border-color: #1e293b;
-  --shadow-lg: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
-}
-
-body[data-theme="sunset"] {
-  --primary: #f97316;
-  --primary-glow: rgba(249, 115, 22, 0.25);
-  --primary-dark: #ea580c;
-  --header-bg: linear-gradient(135deg, #431407, #7c2d12);
-  --nav-bg: #9a3412;
-  --bg-gradient: linear-gradient(135deg, #fff7ed 0%, #ffedd5 100%);
-  --bg-card: #ffffff;
-  --text-main: #1c1917;
-  --text-muted: #78716c;
-  --border-color: #fed7aa;
-  --shadow-lg: 0 20px 25px -5px rgba(249, 115, 22, 0.1);
-}
-
-body[data-theme="purple"] {
-  --primary: #a855f7;
-  --primary-glow: rgba(168, 85, 247, 0.25);
-  --primary-dark: #9333ea;
-  --header-bg: linear-gradient(135deg, #2e1065, #581c87);
-  --nav-bg: #6b21a8;
-  --bg-gradient: linear-gradient(135deg, #0f0720 0%, #05020a 100%);
-  --bg-card: #180d30;
-  --text-main: #faf5ff;
-  --text-muted: #a855f7;
-  --border-color: #3b0764;
-  --shadow-lg: 0 25px 50px -12px rgba(168, 85, 247, 0.2);
-}
-
-body[data-theme="dark"] {
-  --primary: #34d399;
-  --primary-glow: rgba(52, 211, 153, 0.25);
-  --primary-dark: #059669;
-  --header-bg: linear-gradient(135deg, #111827, #1f2937);
-  --nav-bg: #1f2937;
-  --bg-gradient: linear-gradient(135deg, #0f172a 0%, #020617 100%);
-  --bg-card: #1e293b;
-  --text-main: #f8fafc;
-  --text-muted: #94a3b8;
-  --border-color: #334155;
-  --shadow-lg: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
-}
-
-*{margin:0;padding:0;box-sizing:border-box;font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif}
-body{background: var(--bg-gradient); color: var(--text-main); transition: var(--transition); min-height: 100vh;}
-
-/* Header & Announcement */
-header{background: var(--header-bg); color:#fff; padding: 50px 20px; text-align:center; position: relative;}
-header h1 { font-size: 2.3rem; font-weight: 700; margin-bottom: 6px; }
-header p { font-size: 1rem; opacity: 0.9; }
-
-.notice-banner {
-  background: #f59e0b; color: #000; padding: 8px; text-align: center; font-size: 0.85rem; font-weight: 700;
-  letter-spacing: 0.5px; box-shadow: inset 0 -2px 5px rgba(0,0,0,0.1);
-}
-
-.logo{
-  width:105px; height:105px; border-radius:50%; background:white; padding:6px; margin-bottom:12px;
-  object-fit:cover; box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2); transition: var(--transition);
-}
-.logo:hover { transform: scale(1.05); }
-
-/* Theme Selector Control */
-.theme-select-container {
-  margin-top: 15px;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  background: rgba(255,255,255,0.12);
-  padding: 6px 14px;
-  border-radius: var(--radius);
-  border: 1px solid rgba(255,255,255,0.2);
-}
-
-.theme-select-container label {
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: #fff;
-}
-
-.theme-dropdown {
-  background: transparent;
-  color: #fff;
-  border: none;
-  font-weight: 700;
-  font-size: 0.85rem;
-  outline: none;
-  cursor: pointer;
-}
-
-.theme-dropdown option {
-  background: #0f172a;
-  color: #fff;
-}
-
-/* Nav & Social Links */
-nav{background: var(--nav-bg); padding: 0; position:sticky; top:0; z-index: 90; box-shadow: 0 4px 20px rgba(0,0,0,0.08);}
-nav .nav-container { max-width: 1240px; margin: auto; display: flex; justify-content: space-between; align-items: center; padding: 0 10px; }
-.nav-links { display: flex; flex-wrap: wrap; }
-nav a{color: rgba(255,255,255,0.8); text-decoration:none; padding: 16px 18px; font-weight: 600; font-size: 0.95rem; transition: var(--transition); display: inline-flex; align-items: center; gap: 6px;}
-nav a:hover{color: #fff; background: rgba(255,255,255,0.1);}
-
-.social-bar { display: flex; gap: 8px; padding-right: 10px; }
-.social-btn {
-  background: rgba(255,255,255,0.15); color: #fff !important; padding: 8px 14px !important; 
-  border-radius: 20px; text-decoration: none; font-size: 0.85rem !important; font-weight: 600;
-  transition: var(--transition); border: 1px solid rgba(255,255,255,0.2);
-}
-.social-btn:hover { background: #e1306c !important; transform: translateY(-2px); }
-
-/* Layout - Full Width Single Column (Option 1) */
-.main-dashboard {
-  max-width: 1240px; 
-  margin: auto; 
-  padding: 40px 20px;
-  display: flex; 
-  flex-direction: column; 
-  gap: 30px;
-}
-@media (max-width: 900px) { 
-  nav .nav-container { flex-direction: column; padding: 10px 0; }
-  .social-bar { padding: 10px 0; }
-}
-
-.card{
-  background: var(--bg-card); padding: 25px; border-radius: var(--radius); 
-  box-shadow: var(--shadow-sm); border: 1px solid var(--border-color); transition: var(--transition);
-}
-.card h2 { font-size: 1.3rem; font-weight: 700; margin-bottom: 15px; color: var(--text-main); }
-
-/* Stats Row Grid (Top Section) */
-.stats-summary-grid {
-  display: grid;
-  grid-template-columns: 1fr 2fr 2fr;
-  gap: 20px;
-}
-@media (max-width: 850px) {
-  .stats-summary-grid { grid-template-columns: 1fr; }
-}
-
-.stat-box { background: var(--bg-card); padding: 18px; border-radius: var(--radius); border: 1px solid var(--border-color); text-align: center; display: flex; flex-direction: column; justify-content: center; }
-.stat-box h4 { font-size: 2.2rem; color: var(--primary); font-weight: 800; }
-.stat-box p { font-size: 0.85rem; color: var(--text-muted); font-weight: 700; margin-top: 2px; }
-
-.class-breakdown { background: var(--bg-card); padding: 18px; border-radius: var(--radius); border: 1px solid var(--border-color); }
-.class-row-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; text-align: center; margin-top: 10px; }
-.class-chip { background: var(--bg-gradient); padding: 8px; border-radius: 8px; border: 1px solid var(--border-color); }
-.class-chip label { font-size: 0.75rem; color: var(--text-muted); font-weight: 700; display: block; }
-.class-chip span { font-size: 1.1rem; font-weight: 800; color: var(--primary); }
-
-/* Filter Bar controls */
-.controls-row { display: flex; gap: 10px; align-items: center; margin-bottom: 15px; flex-wrap: wrap; }
-.search-results-info { font-size: 0.85rem; color: var(--text-muted); font-weight: 600; margin-bottom: 20px; padding-left: 2px; }
-
-.button {
-  background: var(--primary); color:#fff; padding: 12px 22px; border:none; border-radius: var(--radius); 
-  cursor:pointer; font-weight: 600; transition: var(--transition); display: inline-flex; align-items: center; gap: 6px;
-  box-shadow: 0 4px 12px var(--primary-glow); font-size: 0.9rem;
-}
-.button:hover { background: var(--primary-dark); transform: translateY(-2px); }
-
-input, select, textarea {
-  flex: 1; min-width: 140px; padding: 12px 16px; background: var(--bg-card); color: var(--text-main);
-  border: 2px solid var(--border-color); border-radius: var(--radius); outline: none; transition: var(--transition); font-size: 0.9rem;
-}
-input:focus, select:focus, textarea:focus { border-color: var(--primary); }
-
-/* Cards & Badges */
-.student-grid{display:grid; grid-template-columns:repeat(auto-fill, minmax(260px, 1fr)); gap: 20px;}
-.student{
-  background: var(--bg-card); padding: 22px; border-radius: var(--radius); 
-  border: 1px solid var(--border-color); box-shadow: var(--shadow-sm); transition: var(--transition);
-  position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between;
-}
-.student::before { content: ''; position: absolute; top: 0; left: 0; width: 5px; height: 100%; background: var(--primary); }
-.student:hover { transform: translateY(-4px); border-color: var(--primary); box-shadow: var(--shadow-lg); }
-.student h3{color: var(--text-main); font-size: 1.15rem; margin-bottom: 10px; font-weight: 700; display: flex; justify-content: space-between; align-items: center;}
-
-.batch-pill { font-size: 0.75rem; padding: 3px 8px; border-radius: 6px; font-weight: bold; background: var(--primary-glow); color: var(--primary); }
-
-.student p{font-size: 0.85rem; color: var(--text-muted); margin-bottom: 6px; display: flex; justify-content: space-between; border-bottom: 1px dashed var(--border-color); padding-bottom: 4px;}
-.student p:last-of-type { border-bottom: none; }
-.student p span { font-weight: 700; color: var(--text-main); }
-
-/* Project Showcase Card Styles */
-.project-card {
-  background: var(--bg-card); border-radius: var(--radius); border: 1px solid var(--border-color);
-  overflow: hidden; box-shadow: var(--shadow-sm); transition: var(--transition); display: flex; flex-direction: column; justify-content: space-between;
-}
-.project-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); border-color: var(--primary); }
-.project-media { width: 100%; height: 190px; object-fit: cover; background: #000; display: block; border-bottom: 1px solid var(--border-color); }
-.project-body { padding: 18px; flex-grow: 1; display: flex; flex-direction: column; }
-.project-tag { font-size: 0.7rem; font-weight: 800; text-transform: uppercase; background: var(--primary-glow); color: var(--primary); padding: 3px 8px; border-radius: 6px; width: fit-content; margin-bottom: 8px; }
-.project-title { font-size: 1.1rem; font-weight: 700; color: var(--text-main); margin-bottom: 6px; }
-.project-author { font-size: 0.8rem; color: var(--text-muted); font-weight: 600; margin-bottom: 10px; }
-.project-desc { font-size: 0.85rem; color: var(--text-main); line-height: 1.4; margin-bottom: 15px; flex-grow: 1; }
-.project-footer { display: flex; justify-content: space-between; align-items: center; padding-top: 10px; border-top: 1px dashed var(--border-color); }
-.like-btn { background: var(--border-color); border: none; padding: 6px 12px; border-radius: 20px; font-weight: bold; cursor: pointer; color: var(--text-main); transition: var(--transition); font-size: 0.85rem; }
-.like-btn:hover { background: #ef4444; color: #fff; }
-.project-link { font-size: 0.85rem; font-weight: 700; color: var(--primary); text-decoration: none; }
-.project-link:hover { text-decoration: underline; }
-
-/* Actions */
-.card-actions { display: flex; flex-direction: column; gap: 4px; margin-top: 10px; }
-.print-btn, .edit-btn { background: none; border: none; cursor: pointer; font-size: 0.85rem; transition: var(--transition); text-align: left; font-weight: 600;}
-.print-btn { color: var(--text-muted); text-decoration: underline; }
-.print-btn:hover { color: var(--primary); }
-.edit-btn { color: var(--primary); }
-.edit-btn:hover { text-decoration: underline; }
-
-/* Chat Section */
-.chat-box {
-  height: 320px; overflow-y: auto; border: 1px solid var(--border-color);
-  border-radius: var(--radius); padding: 15px; background: rgba(0,0,0,0.02);
-  display: flex; flex-direction: column; gap: 10px; margin-bottom: 15px;
-}
-.chat-msg { background: var(--bg-card); padding: 10px 14px; border-radius: 12px; border: 1px solid var(--border-color); max-width: 85%; }
-.chat-msg-header { display: flex; justify-content: space-between; gap: 10px; margin-bottom: 4px; font-size: 0.75rem; }
-.chat-msg-author { font-weight: bold; color: var(--primary); }
-.chat-msg-time { color: var(--text-muted); }
-.chat-msg-text { font-size: 0.9rem; word-wrap: break-word; color: var(--text-main); }
-
-/* Gallery */
-.gallery-card {
-  background: var(--bg-card); border: 1px solid var(--border-color);
-  border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow-sm); transition: var(--transition);
-}
-.gallery-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
-.gallery-card img { width: 100%; height: 200px; object-fit: cover; display: block; }
-.gallery-info { padding: 15px; }
-.gallery-info h4 { font-size: 1rem; color: var(--text-main); margin-bottom: 6px; }
-.gallery-uploader { font-size: 0.8rem; color: var(--text-muted); font-weight: 600; }
-
-.section-wrapper { max-width: 1240px; margin: auto; padding: 0 20px 40px 20px; }
-.gallery-zone { text-align:center; padding: 40px 20px; border: 2px dashed var(--border-color); border-radius: var(--radius); color: var(--text-muted); font-weight: 500; }
-
-/* Modals */
-.modal{display:none; position:fixed; inset:0; background: rgba(15, 23, 42, 0.6); backdrop-filter: blur(8px); justify-content:center; align-items:center; z-index: 100;}
-.modal-content{background: var(--bg-card); padding: 30px; border-radius: var(--radius); width: 92%; max-width: 460px; border: 1px solid var(--border-color); position: relative; box-shadow: var(--shadow-lg);}
-.close{position: absolute; top: 20px; right: 20px; cursor:pointer; font-size:22px; color: var(--text-muted); width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: var(--border-color);}
-.modal-content h2 { font-size: 1.4rem; font-weight: 700; margin-bottom: 18px; }
-.modal-content input, .modal-content select, .modal-content textarea { width: 100%; margin-bottom: 12px; }
-
-footer{background: #090d16; color: #64748b; text-align:center; padding:25px 20px; font-size: 0.85rem; border-top: 1px solid var(--border-color);}
-.footer-socials { margin-top: 10px; display: flex; justify-content: center; gap: 15px; }
-.footer-socials a { color: #94a3b8; text-decoration: none; font-weight: 600; }
-.footer-socials a:hover { color: #e1306c; }
-</style>
-</head>
-<body>
-
-<div class="notice-banner">📢 UPDATE: Check out student videos & creative projects in the Showcase!</div>
-
-<header>
-  <img src="logo.png" class="logo" alt="School Logo">
-  <h1>🏫 VidyaValley Student Hub</h1>
-  <p>Simple Class Directory & Smart Records</p>
-  
-  <div class="theme-select-container">
-    <label for="themePresetSelector">🎨 Theme Preset:</label>
-    <select id="themePresetSelector" class="theme-dropdown" onchange="changeThemePreset(this.value)">
-      <option value="emerald">🟢 Emerald Green (Default)</option>
-      <option value="midnight">🌌 Midnight Blue</option>
-      <option value="sunset">🌅 Sunset Orange</option>
-      <option value="purple">🔮 Purple Cyber</option>
-      <option value="dark">🌙 Clean Dark Mode</option>
-    </select>
-  </div>
-</header>
-
-<nav>
-  <div class="nav-container">
-    <div class="nav-links">
-      <a href="#home">Home</a>
-      <a href="#students">Directory</a>
-      <a href="#chat">Live Chat</a>
-      <a href="#showcase">🚀 Showcase</a>
-      <a href="#gallery">Gallery</a>
-    </div>
-    
-    <div class="social-bar">
-      <a href="https://www.instagram.com/vidya_valley_school/" target="_blank" class="social-btn">
-        📸 Instagram
-      </a>
-    </div>
-  </div>
-</nav>
-
-<!-- Main Central Dashboard Grid -->
-<div class="main-dashboard" id="home">
-
-  <!-- Top Stats Row -->
-  <div class="stats-summary-grid">
-    <div class="stat-box">
-      <h4 id="totalCounter">0</h4>
-      <p>REGISTERED STUDENTS</p>
-    </div>
-
-    <div class="class-breakdown">
-      <h3 style="font-size: 0.85rem; color: var(--text-muted); text-align: center;">CLASS SUMMARY</h3>
-      <div class="class-row-grid">
-        <div class="class-chip"><label>Class 6</label><span id="c6Count">0</span></div>
-        <div class="class-chip"><label>Class 7</label><span id="c7Count">0</span></div>
-        <div class="class-chip"><label>Class 8</label><span id="c8Count">0</span></div>
-        <div class="class-chip"><label>Class 9</label><span id="c9Count">0</span></div>
-        <div class="class-chip"><label>Class 10</label><span id="c10Count">0</span></div>
-      </div>
-    </div>
-
-    <div class="card" style="padding: 18px;">
-      <h2>👋 Welcome</h2>
-      <p style="color: var(--text-muted); line-height: 1.4; font-size: 0.85rem;">This is the official Student Hub page for VidyaValley. Find classmates, sort details, check batch records, showcase video & coding projects, and chat live in real-time.</p>
-    </div>
-  </div>
-
-  <!-- Student Directory Section -->
-  <div class="card" id="students">
-    <h2>⚡ Student Directory</h2><br>
-    
-    <div class="controls-row">
-      <button class="button" onclick="openAddModal()">➕ Add New Student</button>
-      <input type="text" id="search" placeholder="🔍 Type name to search..." onkeyup="filterAndSortRecords()">
-      
-      <select id="classFilter" onchange="filterAndSortRecords()">
-        <option value="all">All Classes</option>
-        <option value="6">Class 6</option>
-        <option value="7">Class 7</option>
-        <option value="8">Class 8</option>
-        <option value="9">Class 9</option>
-        <option value="10">Class 10</option>
-      </select>
-
-      <select id="divFilter" onchange="filterAndSortRecords()">
-        <option value="all">All Divisions</option>
-        <option value="A">Division A</option>
-        <option value="B">Division B</option>
-        <option value="C">Division C</option>
-      </select>
-
-      <select id="sortControl" onchange="filterAndSortRecords()">
-        <option value="none">Sort: Default</option>
-        <option value="nameAsc">Name: A to Z</option>
-        <option value="rollAsc">Roll No: Low to High</option>
-      </select>
-    </div>
-
-    <div class="search-results-info" id="resultsCounter">Showing 0 matching student profile(s)</div>
-
-    <div class="student-grid" id="studentList"></div>
-  </div>
-
-  <!-- Real-time Live Chat Section -->
-  <div class="card" id="chat">
-    <h2>💬 Student Live Chat Room</h2>
-    <p style="color: var(--text-muted); font-size: 0.85rem; margin-bottom: 15px;">Connect with your schoolmates! <em>(Messages automatically disappear after 7 minutes)</em></p>
-    
-    <div class="chat-box" id="chatMessagesContainer">
-      <div style="text-align: center; color: var(--text-muted); font-size: 0.85rem; margin: auto;">Loading chat messages...</div>
-    </div>
-
-    <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-      <input type="text" id="chatSenderName" placeholder="Your Name" style="max-width: 160px;">
-      <input type="text" id="chatMessageInput" placeholder="Type a message..." style="flex: 2;">
-      <button class="button" id="sendChatBtn">💬 Send</button>
-    </div>
-  </div>
-
-  <!-- Student Project Showcase Section -->
-  <div class="card" id="showcase">
-    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 15px;">
-      <div>
-        <h2>🚀 Student Project Showcase</h2>
-        <p style="color: var(--text-muted); font-size: 0.85rem;">Discover awesome videos, coding apps, and creative projects by fellow students!</p>
-      </div>
-      <button class="button" onclick="openAddProjectModal()">💡 Publish Project</button>
-    </div>
-
-    <div class="student-grid" id="projectsGrid"></div>
-  </div>
-
-</div>
-
-<div class="section-wrapper" id="gallery">
-  <div class="card">
-    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 10px;">
-      <h2>📸 Photo Gallery</h2>
-      <button class="button" onclick="openGalleryModal()">📤 Upload Photo</button>
-    </div>
-    
-    <div class="student-grid" id="galleryGrid"></div>
-  </div>
-</div>
-
-<!-- Student Modal -->
-<div class="modal" id="studentModal">
-  <div class="modal-content">
-    <span class="close" onclick="closeModal()">&times;</span>
-    <h2 id="modalTitle">Add Student Profile</h2>
-    <input type="hidden" id="editDocId" value="">
-    
-    <input type="text" id="name" placeholder="Full Name">
-    <input type="text" id="studentClass" placeholder="Class Standard (e.g. 10)">
-    <select id="division">
-      <option value="" disabled selected>Select Division</option>
-      <option>A</option><option>B</option><option>C</option>
-    </select>
-    <input type="text" id="rollNo" placeholder="Roll Number">
-    <input type="text" id="batchNo" placeholder="Batch Name (e.g. B1)">
-
-    <button class="button" id="saveStudentBtn" style="width: 100%; justify-content: center; margin-top: 10px;">Save Profile</button>
-  </div>
-</div>
-
-<!-- Add Project Showcase Modal -->
-<div class="modal" id="projectModal">
-  <div class="modal-content">
-    <span class="close" onclick="closeProjectModal()">&times;</span>
-    <h2>Publish New Project</h2>
-    
-    <input type="text" id="projAuthor" placeholder="Creator Name (e.g. Rahul Sharma)">
-    <input type="text" id="projTitle" placeholder="Project Title">
-    <select id="projCategory">
-      <option value="Videos">🎥 Videos</option>
-      <option value="Coding / Web">💻 Coding / App Project</option>
-      <option value="Science / Art">🎨 Science & Art</option>
-    </select>
-    <textarea id="projDesc" placeholder="Brief project description..." rows="3"></textarea>
-    <input type="text" id="projVideoUrl" placeholder="Video Link or Web URL (Optional)">
-    <input type="file" id="projBannerFile" accept="image/*" style="margin-bottom: 12px;">
-
-    <button class="button" id="saveProjectBtn" style="width: 100%; justify-content: center; margin-top: 10px;">Publish Showcase</button>
-  </div>
-</div>
-
-<!-- Gallery Upload Modal -->
-<div class="modal" id="galleryModal">
-  <div class="modal-content">
-    <span class="close" onclick="closeGalleryModal()">&times;</span>
-    <h2>Upload Photo</h2>
-    
-    <input type="text" id="uploaderName" placeholder="Your Name">
-    <input type="text" id="photoCaption" placeholder="Photo Title / Caption">
-    <input type="file" id="photoFile" accept="image/*" style="margin-bottom: 14px;">
-
-    <button class="button" id="uploadPhotoBtn" style="width: 100%; justify-content: center; margin-top: 10px;">Post Image</button>
-  </div>
-</div>
-
-<!-- ID Card Modal -->
-<div class="modal" id="idCardModal">
-  <div class="modal-content" style="max-width: 380px; padding: 20px; background: #0f172a; border-radius: 16px;">
-    <span class="close" onclick="closeIdCardModal()" style="z-index: 10;">&times;</span>
-    
-    <div id="idCardPrintArea" style="
-      width: 100%; 
-      background: #ffffff; 
-      border-radius: 12px; 
-      overflow: hidden; 
-      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
-      position: relative;
-      font-family: Arial, sans-serif;
-      text-align: center;
-      color: #1e293b;
-      padding-bottom: 20px;
-    ">
-      <div style="
-        background: linear-gradient(135deg, #15803d 0%, #22c55e 100%); 
-        height: 85px; 
-        position: relative;
-        clip-path: polygon(0 0, 100% 0, 100% 70%, 85% 100%, 15% 100%, 0 70%);
-        padding-top: 10px;
-      ">
-        <div style="font-size: 0.65rem; color: #f0fdf4; font-weight: bold; letter-spacing: 0.3px;">Shri S.P.Deshmukh Shikshan Sanstha's</div>
-        <div style="font-size: 1.25rem; color: #ffffff; font-weight: 900; letter-spacing: 0.5px; margin-top: 1px;">VIDYAVALLEY</div>
-        <div style="font-size: 0.75rem; color: #ffffff; font-weight: 800; letter-spacing: 1px;">INTERNATIONAL SCHOOL</div>
-      </div>
-
-      <div style="margin-top: -12px;">
-        <span style="
-          background: #334155; 
-          color: #ffffff; 
-          font-size: 0.65rem; 
-          font-weight: bold; 
-          padding: 3px 14px; 
-          border-radius: 12px;
-          display: inline-block;
-        ">Academic Year- 2026-2027</span>
-      </div>
-
-      <div style="margin: 16px auto 12px auto; width: 110px; height: 130px; border: 2px solid #16a34a; border-radius: 6px; padding: 2px; background: #fff;">
-        <img id="cardPhoto" src="https://api.dicebear.com/7.x/bottts/svg?seed=student" alt="Student Photo" style="width: 100%; height: 100%; object-fit: cover; border-radius: 4px;">
-      </div>
-
-      <div id="cardName" style="font-size: 1.1rem; font-weight: 900; color: #0f172a; text-transform: uppercase; letter-spacing: 0.5px; padding: 0 10px; margin-bottom: 15px;">
-        STUDENT NAME
-      </div>
-
-      <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; margin: 0 20px; padding: 12px 16px; font-size: 0.85rem; color: #334155; font-weight: 700; line-height: 1.8; text-align: left;">
-        <div style="display: flex; justify-content: space-between; border-bottom: 1px dashed #cbd5e1; padding-bottom: 4px; margin-bottom: 4px;">
-          <span>Class & Division:</span>
-          <span id="cardClassDiv" style="color: #0f172a; font-weight: 800;">10 - A</span>
-        </div>
-        <div style="display: flex; justify-content: space-between; border-bottom: 1px dashed #cbd5e1; padding-bottom: 4px; margin-bottom: 4px;">
-          <span>Roll Number:</span>
-          <span id="cardRoll" style="color: #0f172a; font-weight: 800;">01</span>
-        </div>
-        <div style="display: flex; justify-content: space-between;">
-          <span>Batch Group:</span>
-          <span id="cardBatch" style="color: #16a34a; font-weight: 800;">B1</span>
-        </div>
-      </div>
-
-      <div style="margin-top: 18px; text-align: right; padding-right: 25px;">
-        <div style="font-family: 'Brush Script MT', cursive, sans-serif; font-size: 1.2rem; color: #0f172a; font-weight: bold;">Randive</div>
-        <div style="font-size: 0.75rem; font-weight: 800; color: #16a34a; margin-top: -4px;">Principal</div>
-      </div>
-
-      <div style="background: #16a34a; height: 10px; width: 100%; position: absolute; bottom: 0;"></div>
-    </div>
-
-    <button class="button" onclick="window.print()" style="width: 100%; justify-content: center; margin-top: 15px;">🖨️ Print ID Card</button>
-  </div>
-</div>
-
-<footer>
-  <div>© 2026 VidyaValley Student Hub Portal • Auto-Expiring Chat & Showcase Edition</div>
-  <div class="footer-socials">
-    <a href="https://www.instagram.com/vidya_valley_school/" target="_blank">📸 Follow Us on Instagram</a>
-  </div>
-</footer>
-
-<script>
-/* Theme Preset Switcher with LocalStorage Memory */
-function changeThemePreset(themeName) {
-  if (themeName === "emerald") {
-    document.body.removeAttribute("data-theme");
-  } else {
-    document.body.setAttribute("data-theme", themeName);
-  }
-  localStorage.setItem("selectedThemePreset", themeName);
-}
-
-// Restore saved theme on page reload
-window.addEventListener("DOMContentLoaded", () => {
-  const savedTheme = localStorage.getItem("selectedThemePreset") || "emerald";
-  document.getElementById("themePresetSelector").value = savedTheme;
-  changeThemePreset(savedTheme);
-});
-
-let localStudentsList = [];
-
-function resetModalForm() {
-  document.getElementById("editDocId").value = "";
-  document.getElementById("name").value = "";
-  document.getElementById("studentClass").value = "";
-  document.getElementById("division").selectedIndex = 0;
-  document.getElementById("rollNo").value = "";
-  document.getElementById("batchNo").value = "";
-}
-
-function openAddModal() {
-  resetModalForm();
-  document.getElementById("modalTitle").innerText = "Add Student Profile";
-  document.getElementById("studentModal").style.display = "flex";
-}
-
-function closeModal() {
-  document.getElementById("studentModal").style.display = "none";
-}
-
-window.openEditModal = function(id) {
-  const student = localStudentsList.find(s => s.id === id);
-  if (!student) return;
-
-  document.getElementById("editDocId").value = student.id;
-  document.getElementById("name").value = student.name;
-  document.getElementById("studentClass").value = student.studentClass;
-  document.getElementById("division").value = student.division;
-  document.getElementById("rollNo").value = student.rollNo;
-  document.getElementById("batchNo").value = student.batchNo || "";
-  
-  document.getElementById("modalTitle").innerText = "Edit Student Profile";
-  document.getElementById("studentModal").style.display = "flex";
-}
-
-function printProfile(name, sClass, div, roll, batch) {
-  document.getElementById("cardName").innerText = name.toUpperCase();
-  document.getElementById("cardClassDiv").innerText = `${sClass} - ${div}`;
-  document.getElementById("cardRoll").innerText = roll;
-  document.getElementById("cardBatch").innerText = batch || "N/A";
-  
-  document.getElementById("cardPhoto").src = `https://api.dicebear.com/7.x/bottts/svg?seed=${encodeURIComponent(name)}`;
-
-  document.getElementById("idCardModal").style.display = "flex";
-}
-
-function closeIdCardModal() {
-  document.getElementById("idCardModal").style.display = "none";
-}
-
-function filterAndSortRecords() {
-  const searchInput = document.getElementById("search").value.toLowerCase();
-  const classFilterValue = document.getElementById("classFilter").value;
-  const divFilterValue = document.getElementById("divFilter").value;
-  const sortValue = document.getElementById("sortControl").value;
-  
-  let outputList = [...localStudentsList];
-  
-  if (classFilterValue !== "all") {
-    outputList = outputList.filter(student => student.studentClass === classFilterValue);
-  }
-
-  if (divFilterValue !== "all") {
-    outputList = outputList.filter(student => student.division === divFilterValue);
-  }
-  
-  if (searchInput) {
-    outputList = outputList.filter(student => student.name.toLowerCase().includes(searchInput));
-  }
-
-  if (sortValue === "nameAsc") {
-    outputList.sort((a, b) => a.name.localeCompare(b.name));
-  } else if (sortValue === "rollAsc") {
-    outputList.sort((a, b) => parseInt(a.rollNo || 0) - parseInt(b.rollNo || 0));
-  }
-  
-  document.getElementById("resultsCounter").innerText = `Showing ${outputList.length} matching student profile(s)`;
-
-  const studentListElement = document.getElementById("studentList");
-  studentListElement.innerHTML = "";
-  
-  outputList.forEach(data => {
-    const batchName = data.batchNo || 'N/A';
-                    
-    const cardContent = `
-    <div class="student">
-      <h3>${data.name} <span class="batch-pill">${batchName}</span></h3>
-      <div>
-        <p>Class: <span>${data.studentClass}</span></p>
-        <p>Division: <span>${data.division}</span></p>
-        <p>Roll No: <span>${data.rollNo}</span></p>
-      </div>
-      <div class="card-actions">
-        <button class="edit-btn" onclick="openEditModal('${data.id}')">✏️ Edit Profile</button>
-        <button class="print-btn" onclick="printProfile('${data.name}', '${data.studentClass}', '${data.division}', '${data.rollNo}', '${batchName}')">🪪 View Digital ID Card</button>
-      </div>
-    </div>
-    `;
-    studentListElement.innerHTML += cardContent;
-  });
-}
-</script>
-
-<script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-app.js";
-import { getFirestore, collection, addDoc, getDocs, doc, deleteDoc, updateDoc, onSnapshot, query, orderBy, increment } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-firestore.js";
-
-const firebaseConfig = {
-  apiKey: "AIzaSyB-qeWrDn8gqCyAMe8Z-Z3DHxXKagOHEA0",
-  authDomain: "vidyavalley-student-hub.firebaseapp.com",
-  projectId: "vidyavalley-student-hub",
-  storageBucket: "vidyavalley-student-hub.firebasestorage.app",
-  messagingSenderId: "551586633384",
-  appId: "1:551586633384:web:43790075f78b0ba32d549d"
-};
-
-const app = initializeApp(firebaseConfig);
-const db = getFirestore(app);
-
-const IMGBB_API_KEY = "8659ec697ff7979c94f892236a4729ad"; 
-
-let rawChatDocs = [];
-
-/* --- Chat System --- */
-function initChatSystem() {
-  const chatQuery = query(collection(db, "chats"), orderBy("createdAtMs", "asc"));
-
-  onSnapshot(chatQuery, (snapshot) => {
-    rawChatDocs = [];
-    snapshot.forEach((docSnap) => {
-      rawChatDocs.push({ id: docSnap.id, ...docSnap.data() });
-    });
-    renderChats();
-  });
-
-  setInterval(renderChats, 5000);
-}
-
-function renderChats() {
-  const chatBox = document.getElementById("chatMessagesContainer");
-  const now = Date.now();
-  const SEVEN_MINUTES_MS = 7 * 60 * 1000;
-
-  chatBox.innerHTML = "";
-  let activeMsgCount = 0;
-
-  rawChatDocs.forEach(async (chat) => {
-    const createdAt = chat.createdAtMs || (chat.timestamp ? chat.timestamp.seconds * 1000 : now);
-    const age = now - createdAt;
-
-    if (age >= SEVEN_MINUTES_MS) {
-      try {
-        await deleteDoc(doc(db, "chats", chat.id));
-      } catch(err) {
-        console.error("Error purging old chat:", err);
-      }
-      return;
-    }
-
-    activeMsgCount++;
-    const timeStr = new Date(createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-
-    const msgHTML = `
-      <div class="chat-msg">
-        <div class="chat-msg-header">
-          <span class="chat-msg-author">${chat.senderName}</span>
-          <span class="chat-msg-time">${timeStr}</span>
-        </div>
-        <div class="chat-msg-text">${chat.message}</div>
-      </div>
-    `;
-    chatBox.innerHTML += msgHTML;
-  });
-
-  if (activeMsgCount === 0) {
-    chatBox.innerHTML = `<div style="text-align: center; color: var(--text-muted); font-size: 0.85rem; margin: auto;">No active messages. Messages disappear after 7 minutes!</div>`;
-  }
-
-  chatBox.scrollTop = chatBox.scrollHeight;
-}
-
-document.getElementById("sendChatBtn").addEventListener("click", async () => {
-  const senderName = document.getElementById("chatSenderName").value.trim();
-  const message = document.getElementById("chatMessageInput").value.trim();
-
-  if (!senderName || !message) {
-    alert("Please enter both your name and a message!");
-    return;
-  }
-
-  try {
-    await addDoc(collection(db, "chats"), {
-      senderName: senderName,
-      message: message,
-      createdAtMs: Date.now(),
-      timestamp: new Date()
-    });
-
-    document.getElementById("chatMessageInput").value = "";
-  } catch (err) {
-    console.error("Error sending chat:", err);
-  }
-});
-
-/* --- Project Showcase System --- */
-window.openAddProjectModal = function() {
-  document.getElementById("projAuthor").value = "";
-  document.getElementById("projTitle").value = "";
-  document.getElementById("projDesc").value = "";
-  document.getElementById("projVideoUrl").value = "";
-  document.getElementById("projBannerFile").value = "";
-  document.getElementById("projectModal").style.display = "flex";
-}
-
-window.closeProjectModal = function() {
-  document.getElementById("projectModal").style.display = "none";
-}
-
-function getVideoEmbedUrl(url) {
-  if (!url) return null;
-  const regExp = /^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|\&v=)([^#\&\?]*).*/;
-  const match = url.match(regExp);
-  return (match && match[2].length === 11) ? `https://www.youtube.com/embed/${match[2]}` : null;
-}
-
-async function loadProjects() {
-  const grid = document.getElementById("projectsGrid");
-  try {
-    const querySnapshot = await getDocs(collection(db, "projects"));
-    grid.innerHTML = "";
-
-    if (querySnapshot.empty) {
-      grid.innerHTML = `<div style="grid-column: 1/-1;" class="gallery-zone">No projects showcased yet. Be the first to share your work!</div>`;
-      return;
-    }
-
-    querySnapshot.forEach((docSnap) => {
-      const data = docSnap.data();
-      const pId = docSnap.id;
-      const vidEmbed = getVideoEmbedUrl(data.url);
-
-      let mediaElement = '';
-      if (vidEmbed) {
-        mediaElement = `<iframe class="project-media" src="${vidEmbed}" frameborder="0" allowfullscreen></iframe>`;
-      } else if (data.bannerUrl) {
-        mediaElement = `<img class="project-media" src="${data.bannerUrl}" alt="${data.title}">`;
-      } else {
-        mediaElement = `<div class="project-media" style="display:flex; align-items:center; justify-content:center; background:#1e293b; color:#94a3b8; font-size:2rem;">🚀</div>`;
-      }
-
-      const cardHTML = `
-        <div class="project-card">
-          ${mediaElement}
-          <div class="project-body">
-            <span class="project-tag">${data.category || 'Videos'}</span>
-            <div class="project-title">${data.title}</div>
-            <div class="project-author">By <strong>${data.author}</strong></div>
-            <div class="project-desc">${data.desc}</div>
-            <div class="project-footer">
-              <button class="like-btn" onclick="likeProject('${pId}')">❤️ ${data.likes || 0}</button>
-              ${data.url ? `<a href="${data.url}" target="_blank" class="project-link">Open Link ↗</a>` : ''}
-            </div>
-          </div>
-        </div>
-      `;
-      grid.innerHTML += cardHTML;
-    });
-  } catch (err) {
-    console.error("Error loading projects:", err);
-  }
-}
-
-window.likeProject = async function(pId) {
-  try {
-    const projRef = doc(db, "projects", pId);
-    await updateDoc(projRef, { likes: increment(1) });
-    loadProjects();
-  } catch(err) {
-    console.error("Error liking project:", err);
-  }
-}
-
-document.getElementById("saveProjectBtn").addEventListener("click", async () => {
-  const author = document.getElementById("projAuthor").value.trim();
-  const title = document.getElementById("projTitle").value.trim();
-  const category = document.getElementById("projCategory").value;
-  const desc = document.getElementById("projDesc").value.trim();
-  const url = document.getElementById("projVideoUrl").value.trim();
-  const fileInput = document.getElementById("projBannerFile");
-  const file = fileInput.files[0];
-
-  if (!author || !title || !desc) {
-    alert("Please enter Creator Name, Title, and Description!");
-    return;
-  }
-
-  const btn = document.getElementById("saveProjectBtn");
-  btn.innerText = "Publishing...";
-  btn.disabled = true;
-
-  try {
-    let bannerUrl = "";
-    if (file) {
-      const formData = new FormData();
-      formData.append("image", file);
-      const res = await fetch(`https://api.imgbb.com/1/upload?key=${IMGBB_API_KEY}`, { method: "POST", body: formData });
-      const result = await res.json();
-      if (result.success) bannerUrl = result.data.url;
-    }
-
-    await addDoc(collection(db, "projects"), {
-      author, title, category, desc, url, bannerUrl, likes: 0, createdAt: new Date()
-    });
-
-    closeProjectModal();
-    btn.innerText = "Publish Showcase";
-    btn.disabled = false;
-    loadProjects();
-  } catch (err) {
-    console.error("Project upload error:", err);
-    alert("Failed to publish project.");
-    btn.innerText = "Publish Showcase";
-    btn.disabled = false;
-  }
-});
-
-/* --- Photo Gallery --- */
-window.openGalleryModal = function() {
-  document.getElementById("uploaderName").value = "";
-  document.getElementById("photoCaption").value = "";
-  document.getElementById("photoFile").value = "";
-  document.getElementById("galleryModal").style.display = "flex";
-}
-
-window.closeGalleryModal = function() {
-  document.getElementById("galleryModal").style.display = "none";
-}
-
-async function loadGallery() {
-  const galleryGrid = document.getElementById("galleryGrid");
-
-  try {
-    const querySnapshot = await getDocs(collection(db, "gallery"));
-    galleryGrid.innerHTML = "";
-
-    if (querySnapshot.empty) {
-      galleryGrid.innerHTML = `<div style="grid-column: 1/-1;" class="gallery-zone">No photos posted yet. Be the first to upload!</div>`;
-      return;
-    }
-
-    querySnapshot.forEach((doc) => {
-      const data = doc.data();
-      const photoCard = `
-        <div class="gallery-card">
-          <img src="${data.imageUrl}" alt="${data.caption || 'Uploaded Photo'}">
-          <div class="gallery-info">
-            <h4>${data.caption || 'Untitled Photo'}</h4>
-            <div class="gallery-uploader">👤 Uploaded by: <strong>${data.uploaderName}</strong></div>
-          </div>
-        </div>
-      `;
-      galleryGrid.innerHTML += photoCard;
-    });
-  } catch (error) {
-    console.error("Error loading gallery:", error);
-  }
-}
-
-document.getElementById("uploadPhotoBtn").addEventListener("click", async () => {
-  const uploaderName = document.getElementById("uploaderName").value.trim();
-  const caption = document.getElementById("photoCaption").value.trim();
-  const fileInput = document.getElementById("photoFile");
-  const file = fileInput.files[0];
-
-  if (!uploaderName || !file) {
-    alert("Please enter your name and select an image file!");
-    return;
-  }
-
-  const uploadBtn = document.getElementById("uploadPhotoBtn");
-  uploadBtn.innerText = "Uploading...";
-  uploadBtn.disabled = true;
-
-  try {
-    const formData = new FormData();
-    formData.append("image", file);
-
-    const response = await fetch(`https://api.imgbb.com/1/upload?key=${IMGBB_API_KEY}`, {
-      method: "POST",
-      body: formData
-    });
-
-    const result = await response.json();
-
-    if (result.success) {
-      const imageUrl = result.data.url;
-
-      await addDoc(collection(db, "gallery"), {
-        uploaderName: uploaderName,
-        caption: caption,
-        imageUrl: imageUrl,
-        timestamp: new Date()
-      });
-
-      closeGalleryModal();
-      uploadBtn.innerText = "Post Image";
-      uploadBtn.disabled = false;
-      loadGallery();
-    } else {
-      alert("Image upload failed.");
-      uploadBtn.innerText = "Post Image";
-      uploadBtn.disabled = false;
-    }
-  } catch (error) {
-    console.error("Upload error:", error);
-    alert("Failed to upload image. Please try again.");
-    uploadBtn.innerText = "Post Image";
-    uploadBtn.disabled = false;
-  }
-});
-
-/* --- Directory Data --- */
-async function loadStudents() {
-  try {
-    const querySnapshot = await getDocs(collection(db, "students"));
-    localStudentsList = []; 
-    
-    let c6 = 0, c7 = 0, c8 = 0, c9 = 0, c10 = 0;
-
-    querySnapshot.forEach((document) => {
-      const data = document.data();
-      localStudentsList.push({ id: document.id, ...data });
-      
-      if(data.studentClass === "6") c6++;
-      if(data.studentClass === "7") c7++;
-      if(data.studentClass === "8") c8++;
-      if(data.studentClass === "9") c9++;
-      if(data.studentClass === "10") c10++;
-    });
-    
-    document.getElementById("totalCounter").innerText = localStudentsList.length;
-    document.getElementById("c6Count").innerText = c6;
-    document.getElementById("c7Count").innerText = c7;
-    document.getElementById("c8Count").innerText = c8;
-    document.getElementById("c9Count").innerText = c9;
-    document.getElementById("c10Count").innerText = c10;
-    
-    filterAndSortRecords();
-  } catch (error) {
-    console.error("Error loading list: ", error);
-  }
-}
-
-document.getElementById("saveStudentBtn").addEventListener("click", async () => {
-  const docId = document.getElementById("editDocId").value;
-  const name = document.getElementById("name").value.trim();
-  const studentClass = document.getElementById("studentClass").value.trim();
-  const division = document.getElementById("division").value;
-  const rollNo = document.getElementById("rollNo").value.trim();
-  const batchNo = document.getElementById("batchNo").value.trim();
-
-  if (!name || !studentClass || !rollNo || !division) {
-    alert("Please fill all required boxes!");
-    return;
-  }
-
-  try {
-    if (docId) {
-      const studentRef = doc(db, "students", docId);
-      await updateDoc(studentRef, { name, studentClass, division, rollNo, batchNo });
-    } else {
-      const querySnapshot = await getDocs(collection(db, "students"));
-      let exists = false;
-
-      querySnapshot.forEach((document) => {
-        const data = document.data();
-        if (
-          data.studentClass === studentClass &&
-          data.division === division &&
-          data.rollNo === rollNo
-        ) {
-          exists = true;
-        }
-      });
-
-      if (exists) {
-        alert("This student profile already exists!");
-        return;
-      }
-
-      await addDoc(collection(db, "students"), { name, studentClass, division, rollNo, batchNo });
-    }
-
-    closeModal();
-    loadStudents();
-    
-  } catch (error) {
-    alert("Database sync issue. Try again.");
-    console.error("Error saving document: ", error);
-  }
-});
-
-loadStudents();
-loadProjects();
-loadGallery();
-initChatSystem();
-</script>
-
-<!-- PWA Service Worker Registration -->
-<script>
-  if ("serviceWorker" in navigator) {
-    window.addEventListener("load", () => {
-      navigator.serviceWorker.register("./sw.js")
-        .then(() => console.log("PWA Service Worker Registered!"))
-        .catch((err) => console.log("Service Worker Failed:", err));
-    });
-  }
-</script>
-</body>
-</html>
+/* Theme presets (all premium dark) */
+body[data-theme=midnight]{--bg:#050912;--bg2:#0a1226;--p:#38bdf8;--p2:#818cf8;--p3:#c084fc;--pg:rgba(56,189,248,.2);--p3g:rgba(192,132,252,.16)}
+body[data-theme=sunset]{--bg:#0d0908;--bg2:#190f0c;--p:#fb923c;--p2:#f472b6;--p3:#fbbf24;--pg:rgba(251,146,60,.2);--p3g:rgba(244,114,182,.15)}
+body[data-theme=purple]{--bg:#08050f;--bg2:#120b22;--p:#a78bfa;--p2:#e879f9;--p3:#22d3ee;--pg:rgba(167,139,250,.22);--p3g:rgba(34,211,238,.14)}
+body[data-theme=dark]{--bg:#09090b;--bg2:#111114;--p:#34d399;--p2:#60a5fa;--p3:#94a3b8;--pg:rgba(52,211,153,.18);--p3g:rgba(96,165,250,.14)}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px;-webkit-text-size-adjust:100%}
+body{font-family:var(--font);background:var(--bg);color:var(--tx);line-height:1.55;min-height:100vh;overflow-x:hidden}
+body.lock{overflow:hidden}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+a{color:inherit;text-decoration:none}
+svg.i{width:1.15em;height:1.15em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+:focus-visible{outline:2px solid var(--p2);outline-offset:2px}
+
+/* ---------- Background (transform-only motion) ---------- */
+.bg{position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,var(--bg),var(--bg2) 60%,var(--bg))}
+.orb{position:absolute;width:70vmax;height:70vmax;border-radius:50%;will-change:transform;animation:drift 26s ease-in-out infinite alternate}
+.o1{top:-30vmax;left:-20vmax;background:radial-gradient(circle,var(--pg),transparent 62%)}
+.o2{bottom:-35vmax;right:-25vmax;background:radial-gradient(circle,var(--p3g),transparent 62%);animation-duration:32s;animation-direction:alternate-reverse}
+@keyframes drift{to{transform:translate3d(8vmax,6vmax,0) scale(1.08)}}
+
+/* ---------- Loader ---------- */
+#loader{position:fixed;inset:0;z-index:300;display:grid;place-items:center;background:var(--bg);transition:opacity .5s,visibility .5s;text-align:center}
+#loader.off{opacity:0;visibility:hidden}
+.ld-ring{width:60px;height:60px;margin:auto;border-radius:50%;border:3px solid var(--bd);border-top-color:var(--p);animation:spin .9s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ---------- Layout helpers ---------- */
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.sec{padding-top:64px}
+.sh{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:14px;margin-bottom:22px}
+.sh h2{font-size:clamp(1.5rem,4vw,2.1rem);font-weight:800;letter-spacing:-.025em;line-height:1.15}
+.sh p{color:var(--mut);font-size:.92rem;max-width:56ch;margin-top:4px}
+.lbl{color:var(--mut);font-size:.88rem;font-weight:600}
+.panel{background:linear-gradient(160deg,var(--surf2),var(--surf));border:1px solid var(--bd);border-radius:var(--r);padding:22px}
+
+/* ---------- Buttons & fields ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 20px;border-radius:14px;font-weight:700;font-size:.9rem;color:var(--on);background:linear-gradient(135deg,var(--p),var(--p2));box-shadow:0 8px 24px var(--pg);transition:transform .2s var(--ease),box-shadow .2s,opacity .2s,background .2s,border-color .2s}
+.btn:active{transform:scale(.96)}
+.btn:disabled{opacity:.6;pointer-events:none}
+.btn.ghost{color:var(--tx);background:var(--surf);box-shadow:none;border:1px solid var(--bd)}
+.btn.sm{padding:9px 14px;font-size:.82rem;border-radius:12px}
+.btn.wide{width:100%}
+@media(hover:hover){.btn:hover{transform:translateY(-2px);box-shadow:0 12px 30px var(--pg)}.btn.ghost:hover{background:var(--surf2);border-color:var(--bd2);box-shadow:none}}
+.inp{width:100%;padding:13px 16px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid var(--bd);color:var(--tx);outline:0;font-size:.92rem;transition:border-color .2s,box-shadow .2s,background .2s}
+.inp::placeholder{color:#64748b}
+.inp:focus{border-color:var(--p);box-shadow:0 0 0 4px var(--pg);background:rgba(255,255,255,.07)}
+textarea.inp{resize:vertical;min-height:84px}
+select.inp{appearance:none;-webkit-appearance:none;padding-right:40px;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2393a1b8' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}
+select.inp option,.theme-dropdown option{background:#0e1a2f;color:#f1f5f9}
+input[type=file].inp{padding:9px 12px}
+input[type=file]::file-selector-button{margin-right:12px;padding:7px 12px;border:0;border-radius:10px;background:var(--pg);color:var(--p);font-weight:700;cursor:pointer}
+
+/* ---------- Navigation (floating glass on desktop, bottom bar on mobile) ---------- */
+.nav{position:fixed;top:14px;left:0;right:0;z-index:90;display:flex;justify-content:center;padding:0 12px;pointer-events:none}
+.nav-in{pointer-events:auto;display:flex;gap:4px;padding:6px;border-radius:99px;background:rgba(10,18,34,.72);border:1px solid var(--bd2);box-shadow:0 12px 40px rgba(0,0,0,.45);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.nav a{display:flex;align-items:center;gap:8px;padding:10px 16px;border-radius:99px;font-size:.88rem;font-weight:600;color:var(--mut);transition:color .2s,background .2s}
+.nav a:hover{color:var(--tx)}
+.nav a.on{color:var(--on);background:linear-gradient(135deg,var(--p),var(--p2));box-shadow:0 6px 18px var(--pg)}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;padding:96px 0 48px;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;opacity:.45;background-image:linear-gradient(var(--bd) 1px,transparent 1px),linear-gradient(90deg,var(--bd) 1px,transparent 1px);background-size:48px 48px;-webkit-mask-image:radial-gradient(ellipse at 30% 25%,#000,transparent 70%);mask-image:radial-gradient(ellipse at 30% 25%,#000,transparent 70%)}
+.dot{position:absolute;width:6px;height:6px;border-radius:50%;background:var(--p2);opacity:.5;animation:float 9s ease-in-out infinite}
+@keyframes float{50%{transform:translate3d(0,-26px,0)}}
+.hero .wrap{position:relative}
+.hero-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+.tools-r{display:flex;flex-wrap:wrap;gap:10px}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:99px;background:var(--surf);border:1px solid var(--bd);font-size:.82rem;font-weight:600;transition:background .2s,border-color .2s}
+.chip:hover{background:var(--surf2);border-color:var(--bd2)}
+.theme-dropdown{background:transparent;border:0;outline:0;font-weight:700;font-size:.82rem;cursor:pointer;max-width:150px}
+.live{display:inline-block;flex:none;width:9px;height:9px;border-radius:50%;background:var(--p);animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 var(--pg)}70%,100%{box-shadow:0 0 0 9px transparent}}
+.hero-body{display:grid;gap:22px;max-width:720px;padding-top:44px}
+.js .hero-body>*{opacity:0}
+.ready .hero-body>*{animation:rise .8s var(--ease) both;animation-delay:calc(var(--d,0)*90ms)}
+@keyframes rise{from{opacity:0;transform:translate3d(0,22px,0)}to{opacity:1;transform:none}}
+.logo{width:92px;height:92px;border-radius:50%;object-fit:cover;background:#fff;padding:5px;box-shadow:0 0 0 1px var(--bd2),0 0 0 8px var(--surf),0 18px 50px var(--pg)}
+.hero h1{font-size:clamp(2.5rem,8vw,4.8rem);line-height:1.02;font-weight:800;letter-spacing:-.035em}
+.hero h1 span{display:block}
+.hero h1 .g{background:linear-gradient(100deg,var(--p),var(--p2) 55%,var(--p3));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:clamp(1rem,2.4vw,1.15rem);color:var(--mut);max-width:52ch}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+
+/* ---------- Dashboard stats ---------- */
+.stats{display:grid;grid-template-columns:1fr 2fr;gap:16px}
+.big{font-size:clamp(3.2rem,9vw,4.6rem);font-weight:800;letter-spacing:-.04em;line-height:1.05;margin-top:6px;background:linear-gradient(135deg,var(--p),var(--p2));-webkit-background-clip:text;background-clip:text;color:transparent;font-variant-numeric:tabular-nums}
+.cls{display:grid;gap:13px;margin-top:16px}
+.cr{display:grid;grid-template-columns:64px 1fr 36px;align-items:center;gap:12px;font-size:.88rem;font-weight:600}
+.cr b{text-align:right;font-variant-numeric:tabular-nums}
+.trk{height:8px;border-radius:9px;background:var(--bd);overflow:hidden}
+.bar{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,var(--p),var(--p2));transform-origin:left;transform:scaleX(var(--w,0));transition:transform 1s var(--ease)}
+
+/* ---------- Directory ---------- */
+.tools{display:grid;gap:12px;margin-bottom:14px}
+.field{position:relative}
+.field svg{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:var(--mut);pointer-events:none}
+.field .inp{padding-left:46px}
+.fl{display:flex;flex-wrap:wrap;gap:10px}
+.fl select.inp{flex:1 1 150px;width:auto}
+.count{font-size:.85rem;color:var(--mut);font-weight:600;margin:6px 2px 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
+.stu,.prj{position:relative;display:flex;flex-direction:column;border-radius:var(--r);background:linear-gradient(160deg,var(--surf2),var(--surf));border:1px solid var(--bd);transition:transform .3s var(--ease),border-color .3s,box-shadow .3s}
+@media(hover:hover){.stu:hover,.prj:hover{transform:translateY(-4px);border-color:var(--bd2);box-shadow:0 18px 40px rgba(0,0,0,.35)}}
+.stu{gap:16px;padding:20px}
+.st-top{display:flex;align-items:center;gap:14px}
+.av{flex:none;width:48px;height:48px;border-radius:15px;display:grid;place-items:center;font-weight:800;color:var(--on);background:linear-gradient(135deg,var(--p),var(--p2))}
+.av.g1{background:linear-gradient(135deg,var(--p2),var(--p3))}
+.av.g2{background:linear-gradient(135deg,var(--p3),var(--p))}
+.stu h3{font-size:1.03rem;font-weight:700;line-height:1.25;overflow-wrap:anywhere}
+.pill{display:inline-block;margin-top:4px;padding:2px 10px;border-radius:99px;font-size:.72rem;font-weight:700;background:var(--pg);color:var(--p)}
+.meta{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.meta div{padding:9px 6px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid var(--bd);text-align:center;min-width:0}
+.meta dt{font-size:.7rem;color:var(--mut);font-weight:600}
+.meta dd{font-weight:800;font-size:1rem;overflow-wrap:anywhere}
+.acts{display:flex;gap:8px}
+.acts .btn{flex:1}
+.empty{text-align:center;color:var(--mut);font-size:.9rem;margin:auto;padding:28px 20px}
+.empty.wide{grid-column:1/-1;border:1px dashed var(--bd2);border-radius:var(--r)}
+
+/* ---------- Chat ---------- */
+.panel.chat{padding:0;overflow:hidden;display:flex;flex-direction:column}
+.chat-head{display:flex;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid var(--bd)}
+.chat-head .lbl{margin-left:auto;font-size:.78rem}
+.chat-box{height:min(420px,56vh);overflow-y:auto;padding:18px 16px;display:flex;flex-direction:column;gap:10px;overscroll-behavior:contain}
+.msg{max-width:min(82%,520px);padding:10px 14px;border-radius:18px 18px 18px 6px;background:var(--surf2);border:1px solid var(--bd);align-self:flex-start}
+.msg.me{align-self:flex-end;border-radius:18px 18px 6px 18px;background:linear-gradient(135deg,var(--p),var(--p2));color:var(--on);border-color:transparent}
+.msg.new{animation:msgin .35s var(--ease)}
+@keyframes msgin{from{opacity:0;transform:translate3d(0,10px,0) scale(.97)}}
+.mh{display:flex;justify-content:space-between;gap:14px;font-size:.72rem;margin-bottom:2px}
+.ma{font-weight:700;color:var(--p2)}
+.mt{color:var(--mut)}
+.me .ma,.me .mt{color:rgba(3,19,13,.78)}
+.mx{font-size:.92rem;overflow-wrap:anywhere;white-space:pre-wrap}
+.chat-in{display:flex;gap:10px;padding:14px;border-top:1px solid var(--bd);background:rgba(0,0,0,.18)}
+.chat-in .nm{flex:0 0 150px;width:150px}
+.chat-in .ms{flex:1;min-width:0}
+
+/* ---------- Projects ---------- */
+.prj{overflow:hidden}
+.media{position:relative;aspect-ratio:16/10;background:#050810;overflow:hidden}
+.media>*{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover}
+.noimg{display:grid;place-items:center;background:linear-gradient(135deg,var(--pg),var(--p3g));color:var(--p);font-size:2.4rem}
+.pb{padding:18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.cat{align-self:flex-start;padding:3px 11px;border-radius:99px;font-size:.74rem;font-weight:700;background:var(--pg);color:var(--p)}
+.cat.c1{background:rgba(34,211,238,.14);color:var(--p2)}
+.cat.c2{background:var(--p3g);color:var(--p3)}
+.pt{font-size:1.08rem;font-weight:700;line-height:1.3;overflow-wrap:anywhere}
+.pby{font-size:.82rem;color:var(--mut)}
+.pd{font-size:.88rem;color:#cbd5e1;flex:1;overflow-wrap:anywhere}
+.pf{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-top:12px;border-top:1px solid var(--bd)}
+.like{display:inline-flex;align-items:center;gap:7px;padding:8px 14px;border-radius:99px;background:rgba(255,255,255,.06);border:1px solid var(--bd);font-weight:700;font-size:.85rem;transition:background .2s,border-color .2s,transform .2s}
+.like:hover{border-color:rgba(251,113,133,.5);background:rgba(251,113,133,.12)}
+.like:active{transform:scale(.94)}
+.like svg{color:#fb7185}
+.like.pop svg{fill:#fb7185;animation:pop .45s var(--ease)}
+@keyframes pop{40%{transform:scale(1.6)}}
+.ext{display:inline-flex;gap:6px;align-items:center;font-size:.85rem;font-weight:700;color:var(--p2)}
+.ext:hover{text-decoration:underline}
+
+/* ---------- Gallery ---------- */
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));grid-auto-rows:230px;grid-auto-flow:dense;gap:14px}
+@media(min-width:900px){.gal .gc:nth-child(7n+1){grid-column:span 2;grid-row:span 2}}
+.gal .sk{height:auto}
+.gc{position:relative;overflow:hidden;border-radius:var(--r);border:1px solid var(--bd);background:var(--surf)}
+.gc img{width:100%;height:100%;object-fit:cover;display:block;opacity:0;transform:scale(1.04);transition:opacity .6s,transform .6s var(--ease)}
+.gc img.ld{opacity:1;transform:none}
+@media(hover:hover){.gc:hover img.ld{transform:scale(1.06)}}
+.gcap{position:absolute;left:0;right:0;bottom:0;padding:34px 14px 12px;background:linear-gradient(transparent,rgba(3,7,14,.88));opacity:0;transform:translateY(8px);transition:opacity .3s,transform .3s var(--ease)}
+.gc:hover .gcap,.gc:focus-within .gcap{opacity:1;transform:none}
+@media(hover:none){.gcap{opacity:1;transform:none}}
+.gcap h4{font-size:.95rem;overflow-wrap:anywhere}
+.gcap span{font-size:.78rem;color:#cbd5e1}
+
+/* ---------- Skeletons & reveal ---------- */
+.sk{height:190px;border-radius:var(--r);background:var(--surf);border:1px solid var(--bd);position:relative;overflow:hidden}
+.sk::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.07),transparent);transform:translateX(-100%);animation:sh 1.4s infinite}
+@keyframes sh{to{transform:translateX(100%)}}
+.js .reveal{opacity:0;transform:translate3d(0,18px,0);transition:opacity .6s var(--ease),transform .6s var(--ease);transition-delay:calc(var(--i,0)*55ms)}
+.js .reveal.in{opacity:1;transform:none}
+
+/* ---------- Modals ---------- */
+.modal{display:none;position:fixed;inset:0;z-index:200;align-items:center;justify-content:center;padding:16px;background:rgba(3,6,12,.74);overflow-y:auto;animation:fade .2s ease both}
+.modal.closing{animation:fadeout .18s ease both}
+.sheet{position:relative;width:100%;max-width:460px;margin:auto;padding:28px 24px 24px;border-radius:24px;background:linear-gradient(160deg,rgba(28,40,66,.97),rgba(12,20,38,.98));border:1px solid var(--bd2);box-shadow:0 30px 80px rgba(0,0,0,.6);animation:popin .3s var(--ease) both}
+.closing .sheet{animation:popout .18s ease both}
+@keyframes fade{from{opacity:0}}
+@keyframes fadeout{to{opacity:0}}
+@keyframes popin{from{opacity:0;transform:translate3d(0,16px,0) scale(.95)}}
+@keyframes popout{to{opacity:0;transform:translate3d(0,10px,0) scale(.96)}}
+.sheet h2{font-size:1.35rem;font-weight:800;margin-bottom:4px;padding-right:36px;letter-spacing:-.01em}
+.sheet .sub{color:var(--mut);font-size:.86rem;margin-bottom:18px}
+.sheet .inp{margin-bottom:12px}
+.close{position:absolute;top:16px;right:16px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--surf2);border:1px solid var(--bd);color:var(--mut);z-index:5;transition:color .2s,background .2s,transform .25s}
+.close:hover{color:var(--tx);background:var(--bd2);transform:rotate(90deg)}
+
+/* ---------- Digital ID card ---------- */
+.sheet.idw{max-width:380px;padding:18px}
+#idCardPrintArea{position:relative;overflow:hidden;border-radius:22px;text-align:center;color:#e8eef7;padding-bottom:26px;background:radial-gradient(120% 60% at 50% 0,rgba(16,185,129,.35),transparent 60%),linear-gradient(170deg,#0f1b33,#070d1a);border:1px solid rgba(255,255,255,.14);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.id-h{padding:18px 16px 30px;color:#fff;background:linear-gradient(135deg,#047857,#0891b2);clip-path:polygon(0 0,100% 0,100% 80%,50% 100%,0 80%)}
+.id-s{font-size:.62rem;font-weight:600;opacity:.92}
+.id-n{font-size:1.3rem;font-weight:800;letter-spacing:.04em;margin-top:2px}
+.id-t{font-size:.7rem;font-weight:700;letter-spacing:.12em}
+.id-yr{position:relative;display:inline-block;margin-top:-12px;padding:4px 14px;border-radius:99px;font-size:.66rem;font-weight:700;background:#1e293b;border:1px solid rgba(255,255,255,.15)}
+.id-ph{width:112px;height:132px;margin:16px auto 12px;padding:3px;border-radius:18px;background:linear-gradient(135deg,#10b981,#22d3ee,#a78bfa)}
+.id-ph img{width:100%;height:100%;object-fit:cover;border-radius:15px;background:#0b1527;display:block}
+#cardName{font-size:1.1rem;font-weight:800;letter-spacing:.05em;padding:0 14px;margin-bottom:14px;text-transform:uppercase;overflow-wrap:anywhere}
+.id-d{margin:0 20px;padding:4px 14px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);text-align:left;font-size:.84rem}
+.id-d div{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px dashed rgba(255,255,255,.14);color:#aebbd0;font-weight:600}
+.id-d div:last-child{border:0}
+.id-d b{color:#fff;font-weight:800}
+.id-d b#cardBatch{color:#34d399}
+.id-sig{margin:16px 24px 0;text-align:right}
+.id-sig i{display:block;font-family:"Brush Script MT",cursive;font-style:normal;font-size:1.25rem}
+.id-sig small{font-weight:700;color:#34d399;font-size:.72rem}
+.id-bar{position:absolute;left:0;right:0;bottom:0;height:8px;background:linear-gradient(90deg,#10b981,#22d3ee,#a78bfa)}
+
+/* ---------- Footer & toasts ---------- */
+.foot{margin-top:80px;padding:36px 0 28px;border-top:1px solid var(--bd
