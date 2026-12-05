@@ -52,7 +52,10 @@ svg.i{width:1.15em;height:1.15em;fill:none;stroke:currentColor;stroke-width:1.8;
 
 /* ---------- Loader ---------- */
 #loader{position:fixed;inset:0;z-index:300;display:grid;place-items:center;background:var(--bg);transition:opacity .5s,visibility .5s;text-align:center}
-#loader.off{opacity:0;visibility:hidden}
+#loader.off{opacity:0;visibility:hidden;pointer-events:none}
+#loader{animation:failsafe-off .01s 4.5s forwards}
+@keyframes failsafe-off{to{opacity:0;visibility:hidden;pointer-events:none}}
+@keyframes failsafe-on{to{opacity:1;transform:none}}
 .ld-ring{width:60px;height:60px;margin:auto;border-radius:50%;border:3px solid var(--bd);border-top-color:var(--p);animation:spin .9s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 
@@ -103,7 +106,7 @@ input[type=file]::file-selector-button{margin-right:12px;padding:7px 12px;border
 .live{display:inline-block;flex:none;width:9px;height:9px;border-radius:50%;background:var(--p);animation:pulse 2s infinite}
 @keyframes pulse{0%{box-shadow:0 0 0 0 var(--pg)}70%,100%{box-shadow:0 0 0 9px transparent}}
 .hero-body{display:grid;gap:22px;max-width:720px;padding-top:44px}
-.js .hero-body>*{opacity:0}
+.js .hero-body>*{opacity:0;animation:failsafe-on .01s 4.5s forwards}
 .ready .hero-body>*{animation:rise .8s var(--ease) both;animation-delay:calc(var(--d,0)*90ms)}
 @keyframes rise{from{opacity:0;transform:translate3d(0,22px,0)}to{opacity:1;transform:none}}
 .logo{width:92px;height:92px;border-radius:50%;object-fit:cover;background:#fff;padding:5px;box-shadow:0 0 0 1px var(--bd2),0 0 0 8px var(--surf),0 18px 50px var(--pg)}
@@ -207,7 +210,7 @@ input[type=file]::file-selector-button{margin-right:12px;padding:7px 12px;border
 .sk{height:190px;border-radius:var(--r);background:var(--surf);border:1px solid var(--bd);position:relative;overflow:hidden}
 .sk::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.07),transparent);transform:translateX(-100%);animation:sh 1.4s infinite}
 @keyframes sh{to{transform:translateX(100%)}}
-.js .reveal{opacity:0;transform:translate3d(0,18px,0);transition:opacity .6s var(--ease),transform .6s var(--ease);transition-delay:calc(var(--i,0)*55ms)}
+.js .reveal{opacity:0;transform:translate3d(0,18px,0);transition:opacity .6s var(--ease),transform .6s var(--ease);transition-delay:calc(var(--i,0)*55ms);animation:failsafe-on .01s 5s forwards}
 .js .reveal.in{opacity:1;transform:none}
 
 /* ---------- Modals ---------- */
@@ -243,8 +246,4 @@ input[type=file]::file-selector-button{margin-right:12px;padding:7px 12px;border
 .id-d b#cardBatch{color:#34d399}
 .id-sig{margin:16px 24px 0;text-align:right}
 .id-sig i{display:block;font-family:"Brush Script MT",cursive;font-style:normal;font-size:1.25rem}
-.id-sig small{font-weight:700;color:#34d399;font-size:.72rem}
-.id-bar{position:absolute;left:0;right:0;bottom:0;height:8px;background:linear-gradient(90deg,#10b981,#22d3ee,#a78bfa)}
-
-/* ---------- Footer & toasts ---------- */
-.foot{margin-top:80px;padding:36px 0 28px;border-top:1px solid var(--bd
+.id-sig small{fon
