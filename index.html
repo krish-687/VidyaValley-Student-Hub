@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>VidyaValley Student Hub</title>
+
+<!-- PWA Manifest & Mobile Config -->
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#060b16">
+<link rel="apple-touch-icon" href="logo.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>document.documentElement.className="js"</script>
+
+<link rel="stylesheet" href="style-core.css">
+<link rel="stylesheet" href="style-parts.css">
+</head>
+<body>
+
+<div id="loader" aria-hidden="true"><div><div class="ld-ring"></div><p class="lbl" style="margin-top:14px">Loading VidyaValley</p></div></div>
+<div class="bg" aria-hidden="true"><i class="orb o1"></i><i class="orb o2"></i></div>
+<div id="toasts" aria-live="polite"></div>
+
+<!-- Icon sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 3-6 6.5-6s6.5 2.4 6.5 6"/><path d="M16 4.5a3.5 3.5 0 010 7M18 14.5c2 .6 3.5 2.4 3.5 5.5"/></symbol>
+<symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 01-11.6 7.1L4 20l1-4.6A8 8 0 1121 12z"/></symbol>
+<symbol id="i-rocket" viewBox="0 0 24 24"><path d="M5 15c-1.5 1-2 4-2 6 2 0 5-.5 6-2"/><path d="M14 4c3-1 6-1 6-1s0 3-1 6l-7 7-4-4z"/><circle cx="15" cy="9" r="1.5"/></symbol>
+<symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16l-5-5-9 9"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/></symbol>
+<symbol id="i-id" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="11" r="2"/><path d="M6 16c.5-1.6 1.8-2.5 3-2.5s2.5.9 3 2.5M15 10h3M15 14h3"/></symbol>
+<symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-8-4.9-8-11a4.5 4.5 0 018-2.8A4.5 4.5 0 0120 9c0 6.1-8 11-8 11z"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4-4"/></symbol>
+<symbol id="i-send" viewBox="0 0 24 24"><path d="M21 3L10 14M21 3l-7 18-4-7-7-4z"/></symbol>
+<symbol id="i-ext" viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></symbol>
+<symbol id="i-insta" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r=".8"/></symbol>
+<symbol id="i-print" viewBox="0 0 24 24"><path d="M7 9V3h10v6M7 17H4v-6h16v6h-3M7 14h10v7H7z"/></symbol>
+<symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+</defs></svg>
+
+<!-- Navigation -->
+<nav class="nav" aria-label="Main navigation">
+  <div class="nav-in">
+    <a href="#home" class="on" aria-current="true"><svg class="i" viewBox="0 0 24 24"><use href="#i-home"/></svg><span>Home</span></a>
+    <a href="#students"><svg class="i" viewBox="0 0 24 24"><use href="#i-users"/></svg><span>Directory</span></a>
+    <a href="#chat"><svg class="i" viewBox="0 0 24 24"><use href="#i-chat"/></svg><span>Live Chat</span></a>
+    <a href="#showcase"><svg class="i" viewBox="0 0 24 24"><use href="#i-rocket"/></svg><span>Showcase</span></a>
+    <a href="#gallery"><svg class="i" viewBox="0 0 24 24"><use href="#i-image"/></svg><span>Gallery</span></a>
+  </div>
+</nav>
+
+<div id="home">
+  <header class="hero">
+    <i class="dot" style="left:8%;top:34%"></i><i class="dot" style="left:46%;top:18%;animation-delay:-3s"></i>
+    <i class="dot" style="left:72%;top:52%;animation-delay:-5s"></i><i class="dot" style="left:90%;top:26%;animation-delay:-7s"></i>
+    <div class="wrap">
+      <div class="hero-top">
+        <a class="chip" href="#showcase"><i class="live"></i>Update: student videos and projects are live in the Showcase</a>
+        <div class="tools-r">
+          <label class="chip" for="themePresetSelector">Theme
+            <select id="themePresetSelector" class="theme-dropdown" aria-label="Theme preset">
+              <option value="emerald">Emerald (default)</option>
+              <option value="midnight">Midnight Blue</option>
+              <option value="sunset">Sunset Orange</option>
+              <option value="purple">Purple Cyber</option>
+              <option value="dark">Clean Dark</option>
+            </select>
+          </label>
+          <a class="chip" href="https://www.instagram.com/vidya_valley_school/" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24"><use href="#i-insta"/></svg>Instagram</a>
+        </div>
+      </div>
+      <div class="hero-body">
+        <img src="logo.png" class="logo" alt="VidyaValley school logo" style="--d:0">
+        <h1 style="--d:1"><span>VidyaValley</span><span class="g">Student Hub</span></h1>
+        <p class="lead" style="--d:2">Welcome to the official hub for VidyaValley students. Find classmates, check batch records, share videos and projects, and chat live with your school.</p>
+        <div class="cta" style="--d:3">
+          <a class="btn" href="#students"><svg class="i" viewBox="0 0 24 24"><use href="#i-users"/></svg>Browse directory</a>
+          <a class="btn ghost" href="#chat"><svg class="i" viewBox="0 0 24 24"><use href="#i-chat"/></svg>Join live chat</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="wrap stats" aria-label="Student statistics">
+    <div class="panel reveal">
+      <p class="lbl">Registered students</p>
+      <div class="big" id="totalCounter">0</div>
+      <p class="lbl" style="margin-top:8px">Across classes 6 to 10</p>
+    </div>
+    <div class="panel reveal" style="--i:1">
+      <p class="lbl">Class summary</p>
+      <div class="cls">
+        <div class="cr"><span>Class 6</span><span class="trk"><i class="bar" id="b6"></i></span><b id="c6Count">0</b></div>
+        <div class="cr"><span>Class 7</span><span class="trk"><i class="bar" id="b7"></i></span><b id="c7Count">0</b></div>
+        <div class="cr"><span>Class 8</span><span class="trk"><i class="bar" id="b8"></i></span><b id="c8Count">0</b></div>
+        <div class="cr"><span>Class 9</span><span class="trk"><i class="bar" id="b9"></i></span><b id="c9Count">0</b></div>
+        <div class="cr"><span>Class 10</span><span class="trk"><i class="bar" id="b10"></i></span><b id="c10Count">0</b></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- Student Directory -->
+<section class="sec wrap" id="students">
+  <div class="sh reveal">
+    <div><h2>Student directory</h2><p>Search classmates, filter by class and division, and open digital ID cards.</p></div>
+    <button class="btn" onclick="openAddModal()"><svg class="i" viewBox="0 0 24 24"><use href="#i-plus"/></svg>Add student</button>
+  </div>
+  <div class="tools reveal">
+    <div class="field">
+      <svg class="i" viewBox="0 0 24 24"><use href="#i-search"/></svg>
+      <input type="text" class="inp" id="search" placeholder="Search by student name" autocomplete="off" aria-label="Search students">
+    </div>
+    <div class="fl">
+      <select class="inp" id="classFilter" aria-label="Filter by class">
+        <option value="all">All Classes</option>
+        <option value="6">Class 6</option><option value="7">Class 7</option><option value="8">Class 8</option>
+        <option value="9">Class 9</option><option value="10">Class 10</option>
+      </select>
+      <select class="inp" id="divFilter" aria-label="Filter by division">
+        <option value="all">All Divisions</option>
+        <option value="A">Division A</option><option value="B">Division B</option><option value="C">Division C</option>
+      </select>
+      <select class="inp" id="sortControl" aria-label="Sort students">
+        <option value="none">Sort: Default</option>
+        <option value="nameAsc">Name: A to Z</option>
+        <option value="rollAsc">Roll No: Low to High</option>
+      </select>
+    </div>
+  </div>
+  <div class="count" id="resultsCounter" aria-live="polite">Showing 0 matching student profile(s)</div>
+  <div class="grid" id="studentList"></div>
+</section>
+
+<!-- Live Chat -->
+<section class="sec wrap" id="chat">
+  <div class="sh reveal">
+    <div><h2>Live chat</h2><p>Connect with your schoolmates in real time. Messages disappear after 7 minutes.</p></div>
+  </div>
+  <div class="panel chat reveal">
+    <div class="chat-head"><i class="live"></i><b>Student room</b><span class="lbl">Auto-deletes after 7 minutes</span></div>
+    <div class="chat-box" id="chatMessagesContainer"><div class="empty">Loading chat messages...</div></div>
+    <div class="chat-in">
+      <input type="text" class="inp nm" id="chatSenderName" placeholder="Your name" aria-label="Your name">
+      <input type="text" class="inp ms" id="chatMessageInput" placeholder="Type a message..." aria-label="Message" autocomplete="off">
+      <button class="btn" id="sendChatBtn"><svg class="i" viewBox="0 0 24 24"><use href="#i-send"/></svg>Send</button>
+    </div>
+  </div>
+</section>
+
+<!-- Showcase -->
+<section class="sec wrap" id="showcase">
+  <div class="sh reveal">
+    <div><h2>Student project showcase</h2><p>Discover videos, coding apps and creative projects made by fellow students.</p></div>
+    <button class="btn" onclick="openAddProjectModal()"><svg class="i" viewBox="0 0 24 24"><use href="#i-rocket"/></svg>Publish project</button>
+  </div>
+  <div class="grid" id="projectsGrid"></div>
+</section>
+
+<!-- Gallery -->
+<section class="sec wrap" id="gallery">
+  <div class="sh reveal">
+    <div><h2>Photo gallery</h2><p>Moments from school life, shared by students.</p></div>
+    <button class="btn" onclick="openGalleryModal()"><svg class="i" viewBox="0 0 24 24"><use href="#i-upload"/></svg>Upload photo</button>
+  </div>
+  <div class="gal" id="galleryGrid"></div>
+</section>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-in">
+      <div class="fb"><img src="logo.png" alt="" loading="lazy"><span>VidyaValley Student Hub</span></div>
+      <a class="chip" href="https://www.instagram.com/vidya_valley_school/" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24"><use href="#i-insta"/></svg>Follow us on Instagram</a>
+    </div>
+    <small>&copy; 2026 VidyaValley Student Hub Portal. Auto-expiring chat and showcase edition.</small>
+  </div>
+</footer>
+
+<!-- Student Modal -->
+<div class="modal" id="studentModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="sheet">
+    <button class="close" onclick="closeModal()" aria-label="Close"><svg class="i" viewBox="0 0 24 24"><use href="#i-x"/></svg></button>
+    <h2 id="modalTitle">Add Student Profile</h2>
+    <p class="sub">Fill in the details to save this profile to the directory.</p>
+    <input type="hidden" id="editDocId" value="">
+    <input type="text" class="inp" id="name" placeholder="Full Name" aria-label="Full name">
+    <input type="text" class="inp" id="studentClass" placeholder="Class Standard (e.g. 10)" inputmode="numeric" aria-label="Class">
+    <select class="inp" id="division" aria-label="Division">
+      <option value="" disabled selected>Select Division</option>
+      <option>A</option><option>B</option><option>C</option>
+    </select>
+    <input type="text" class="inp" id="rollNo" placeholder="Roll Number" aria-label="Roll number">
+    <input type="text" class="inp" id="batchNo" placeholder="Batch Name (e.g. B1)" aria-label="Batch">
+    <button class="btn wide" id="saveStudentBtn">Save Profile</button>
+  </div>
+</div>
+
+<!-- Project Modal -->
+<div class="modal" id="projectModal" role="dialog" aria-modal="true" aria-label="Publish new project">
+  <div class="sheet">
+    <button class="close" onclick="closeProjectModal()" aria-label="Close"><svg class="i" viewBox="0 0 24 24"><use href="#i-x"/></svg></button>
+    <h2>Publish New Project</h2>
+    <p class="sub">Share a video, app or creative work with the school.</p>
+    <input type="text" class="inp" id="projAuthor" placeholder="Creator Name (e.g. Rahul Sharma)" aria-label="Creator name">
+    <input type="text" class="inp" id="projTitle" placeholder="Project Title" aria-label="Project title">
+    <select class="inp" id="projCategory" aria-label="Category">
+      <option value="Videos">Videos</option>
+      <option value="Coding / Web">Coding / App Project</option>
+      <option value="Science / Art">Science &amp; Art</option>
+    </select>
+    <textarea class="inp" id="projDesc" placeholder="Brief project description..." rows="3" aria-label="Description"></textarea>
+    <input type="text" class="inp" id="projVideoUrl" placeholder="Video Link or Web URL (Optional)" aria-label="Video or web link">
+    <input type="file" class="inp" id="projBannerFile" accept="image/*" aria-label="Banner image">
+    <button class="btn wide" id="saveProjectBtn">Publish Showcase</button>
+  </div>
+</div>
+
+<!-- Gallery Modal -->
+<div class="modal" id="galleryModal" role="dialog" aria-modal="true" aria-label="Upload photo">
+  <div class="sheet">
+    <button class="close" onclick="closeGalleryModal()" aria-label="Close"><svg class="i" viewBox="0 0 24 24"><use href="#i-x"/></svg></button>
+    <h2>Upload Photo</h2>
+    <p class="sub">Add a photo to the school gallery.</p>
+    <input type="text" class="inp" id="uploaderName" placeholder="Your Name" aria-label="Your name">
+    <input type="text" class="inp" id="photoCaption" placeholder="Photo Title / Caption" aria-label="Caption">
+    <input type="file" class="inp" id="photoFile" accept="image/*" aria-label="Photo file">
+    <button class="btn wide" id="uploadPhotoBtn">Post Image</button>
+  </div>
+</div>
+
+<!-- ID Card Modal -->
+<div class="modal" id="idCardModal" role="dialog" aria-modal="true" aria-label="Digital ID card">
+  <div class="sheet idw">
+    <button class="close" onclick="closeIdCardModal()" aria-label="Close"><svg class="i" viewBox="0 0 24 24"><use href="#i-x"/></svg></button>
+    <div id="idCardPrintArea">
+      <div class="id-h">
+        <div class="id-s">Shri S.P.Deshmukh Shikshan Sanstha's</div>
+        <div class="id-n">VIDYAVALLEY</div>
+        <div class="id-t">INTERNATIONAL SCHOOL</div>
+      </div>
+      <span class="id-yr">Academic Year- 2026-2027</span>
+      <div class="id-ph"><img id="cardPhoto" src="https://api.dicebear.com/7.x/bottts/svg?seed=student" alt="Student photo"></div>
+      <div id="cardName">STUDENT NAME</div>
+      <div class="id-d">
+        <div><span>Class &amp; Division</span><b id="cardClassDiv">10 - A</b></div>
+        <div><span>Roll Number</span><b id="cardRoll">01</b></div>
+        <div><span>Batch Group</span><b id="cardBatch">B1</b></div>
+      </div>
+      <div class="id-sig"><i>Randive</i><small>Principal</small></div>
+      <div class="id-bar"></div>
+    </div>
+    <button class="btn wide" onclick="window.print()" style="margin-top:14px"><svg class="i" viewBox="0 0 24 24"><use href="#i-print"/></svg>Print ID Card</button>
+  </div>
+</div>
+
+<script src="ui.js"></script>
+<script type="module" src="app.js"></script>
+
+<!-- PWA Service Worker Registration -->
+<script>
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("./sw.js")
+        .then(() => console.log("PWA Service Worker Registered!"))
+        .catch((err) => console.log("Service Worker Failed:", err));
+    });
+  }
+</script>
+</body>
+</html>
